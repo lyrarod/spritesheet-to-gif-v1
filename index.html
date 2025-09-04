@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpriteSheet para GIF</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #121212;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+      }
+      h1 {
+        margin-bottom: 10px;
+      }
+      p {
+        color: #aaa;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      #preview {
+        margin: 20px auto;
+        border: 1px dashed #444;
+        padding: 10px;
+        min-height: 100px;
+      }
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+        margin: 10px 0;
+      }
+      .frame {
+        border: 1px solid #555;
+        background: #000;
+      }
+      input,
+      button {
+        padding: 10px;
+        margin: 10px;
+        font-size: 16px;
+      }
+      button {
+        background: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      #status {
+        margin: 10px;
+        font-size: 14px;
+        color: #88f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎨 SpriteSheet → GIF</h1>
+      <p>
+        Selecione uma spritesheet e gere um GIF animado com fundo transparente!
+      </p>
+
+      <input type="file" id="fileInput" accept="image/png, image/jpeg" />
+
+      <div>
+        <label
+          >Colunas: <input type="number" id="cols" value="3" min="1" max="10"
+        /></label>
+        <label
+          >Linhas: <input type="number" id="rows" value="3" min="1" max="10"
+        /></label>
+      </div>
+
+      <button onclick="processImage()">Processar Spritesheet</button>
+      <button onclick="generateGIF()">Gerar GIF</button>
+
+      <div id="status"></div>
+
+      <h3>Preview dos Frames</h3>
+      <div id="preview">
+        <p>Selecione uma imagem...</p>
+      </div>
+    </div>
+
+    <!-- Bibliotecas -->
+    <script src="gif.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
